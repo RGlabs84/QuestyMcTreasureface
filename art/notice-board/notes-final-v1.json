@@ -1,0 +1,54 @@
+{
+  "title": "The notice board: final look",
+  "ask": "You picked the carved post: \"further refine details\". Here it is refined and textured three ways. Pick one, or say what to change.",
+  "spec": "5,790 of at most 6,000 triangles (it was 3,962). 1.40 x 0.64 x 2.59 m. Six materials, the same silhouette you picked.",
+  "shape_only": "<b>Nothing is in the game yet, and nothing will be until you pick.</b> The pictures are lit in the modelling tool: \"game-like daylight\" is only an approximation of the game. The look in Unity and in the game is not assessed. No collision shape is built yet.",
+  "key": "notice-board-final",
+  "sheet": "final",
+  "takes_heading": "Three texture treatments",
+  "bands": [
+    {
+      "h": "What was refined",
+      "parts": [
+        ["Each pair: as you picked it (left), refined (right), in the same flat colours. The beast head is now carved in the round, with brow, eyes, teeth, open jaws and a curled crest. The knotwork sits in a pocket cut into the post, and the runes are cut as grooves. Planks have chipped edges and split ends, one is cracked and stitched with iron, three corners carry iron plates, the hood has ragged board ends and a ridge beam, struts are pegged, rope is lashed and knotted, the tag is thicker. The face's clear area stays clear.", "compare", "wide"]
+      ]
+    },
+    {
+      "h": "Beside your weapon rack",
+      "parts": [
+        ["The rack you approved with its own textures, a 1.8 m figure, then treatments A, B and C, in game-like daylight.", "lineup", "wide"],
+        ["The same from 20 m, drawn at the size a 1080-line game screen would show them (scroll sideways on a narrow screen):", "far20", "far"]
+      ]
+    }
+  ],
+  "foot": "Round 2, final look. Timber, rope and iron are the war camp's own recipes, grimed and stained as you picked for the rack; parchment and stone are new. Measured: no flat or broken faces, no part hanging in the air. What I would still change: the square nail heads read as black diamonds, the rope is brighter than the rest, and the head is narrow seen from straight ahead.",
+  "cards": [
+    {
+      "title": "As the weapon rack",
+      "facts": "exactly the rack's treatment",
+      "points": [
+        "The same timber, rope and iron wear as the rack you picked, so the two read as one camp.",
+        "Planks in a paler brown so the notices and the board stand out from the post.",
+        "Top row: neutral studio. Bottom row: game-like daylight."
+      ]
+    },
+    {
+      "title": "Tar-dark, blood-stained",
+      "facts": "darker, rustier",
+      "points": [
+        "Darker tarred timber, more scorch, red-brown stains, heavier rust.",
+        "Parchment more yellowed. The most menacing of the three; the darkest at dusk.",
+        "Top row: neutral studio. Bottom row: game-like daylight."
+      ]
+    },
+    {
+      "title": "Grey-weathered",
+      "facts": "sun-bleached",
+      "points": [
+        "Silver-grey planks, as if it has stood in the weather for years; lichen on the stones.",
+        "The easiest to spot from far off; the least like the rack.",
+        "Top row: neutral studio. Bottom row: game-like daylight."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+.idea/
+.vs/
+*.user
+*.suo
+*.pdb
+__pycache__/
+
+# Machine-local agent settings (absolute paths, local profile names)
+.claude/settings.local.json
+
+# Left behind when a package gets unpacked in place: the zip beside it is the artifact
+HexiumDist/*.zip
+
+# Owner review pages: published as artifacts, never committed
+review*/
+screenshots-review/
+
+# The staged package folder: built output, nothing to publish yet
+# The package folder is tracked (manifest, icon, forged README) like the siblings'; the staged DLL and PDB are build output.
+HexiumDist/plugins/
+
+# The Unity project (tools/unity-build.ps1): its editor scripts, packages and settings are tracked, like GuildyMcWarface's; everything
+# Unity generates, and the copies of the art it imports, stay local. The baked bundle is committed at art/notice-board/bundle/ (embedded in the DLL).
+Unity/Library/
+Unity/Logs/
+Unity/Temp/
+Unity/UserSettings/
+Unity/AssetBundles/
+Unity/Reports/
+Unity/Assets/NoticeBoard/
+Unity/Assets/NoticeBoard.meta
+Unity/Assets/*.meta
+!Unity/Assets/Editor.meta

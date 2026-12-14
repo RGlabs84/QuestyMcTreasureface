@@ -1,0 +1,15 @@
+{
+  "batch": "redo1",
+  "subject": "icon-quest-scroll-b-v2",
+  "seed": 23,
+  "prompt": "Painted fantasy game-mod icon as a WHOLE SCENE that fills the square edge to edge, no white background and no sticker border: hand-painted, bold dark outlines, rich soft painted shading, a moody painted backdrop of a dark pine forest and the roof of a wooden Norse longhouse behind, earthy Norse palette of iron grey, weathered brown leather and old gold, warm lantern light on the subject. No text, no letters, no words, no runes, no labels, no frame, no border. The subject: a stocky cartoon Viking with a big bushy ginger beard in thick braids, a riveted iron helmet with a spectacle guard around his eyes, a fierce toothy grin, a bulging sack of glowing gold coins slung on his back, standing in front of a dark wooden quest notice board with a small shingled roof, the board covered in pinned parchment notices with red wax seals that are blank or show only simple drawn marks, one long quest scroll unrolled in his hands as he reads it greedily.",
+  "width": 768,
+  "height": 768,
+  "steps": 16,
+  "cfg_scale": 1.0,
+  "seconds": 11.7,
+  "model": "FLUX klein Q8_0 + flux2 VAE, Qwen3-VL-4B text encoder",
+  "sampler": "euler",
+  "tool": "stable-diffusion.cpp sd-server (CUDA, RTX 4070 Laptop)",
+  "date": "2026-12-13"
+}

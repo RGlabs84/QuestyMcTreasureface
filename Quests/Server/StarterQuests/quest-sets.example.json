@@ -1,0 +1,21 @@
+// quest-sets.example.json: an example of quest-sets.json. YOU DO NOT NEED THIS FILE: with no quest-sets.json every quest set is offered by every giver whose job a quest names,
+// wherever they stand (a Peons & Peasants townsperson of that job, or an object an admin bound to it with quest_bind), so the quests work out of the box.
+// quest-sets.json only NARROWS: copy this file to quest-sets.json (the folder above the quests folder, beside this one) to limit a quest set to some towns or areas.
+// Once a set is mapped here (or by an area another mod registers), only the people inside its towns and areas offer it; a set nothing maps stays open to everyone of the job.
+// Rename the towns to the ones the people of your world stand in, and type `quest_sets` on the server to see what is mapped, what is open and which jobs a set still lacks.
+// The set names below (set01, set02, ...) are placeholders until the quests' own sets are named: a set is only a name a quest uses in its giver, as in `Baker@set01`.
+//   "town" / "towns": the towns the people of the mod that registered them stand in (Peons & Peasants: a person's own town id).
+//   "area": a circle on the ground, in metres (x, z, radius), for a world with no towns or for people placed by hand outside one.
+//   "elsewhere": the one set that every person no entry claims belongs to. Leave it out and those people give the quests of the open sets only.
+// A town belongs to one set. A person in no mapped town belongs to the smallest area they stand in, else to "elsewhere", else to no set.
+// A mistake in one entry switches that entry off and is said in the server's log and by quest_sets; the rest of the file still works.
+// A marked object (quest_bind <id> <job> <set>) carries its set in the command and needs no entry here.
+{
+  "format": 1,
+  "sets": [
+    { "set": "set01", "town": "harbourtown" },
+    { "set": "set02", "towns": ["northwatch", "saltmarsh"] },
+    { "set": "set03", "area": { "x": 1200, "z": -340, "radius": 250 } }
+  ],
+  "elsewhere": "set01"
+}

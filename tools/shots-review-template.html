@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<meta name="claude:search" content="__SEARCH__">
+<style>
+/* README SHOTS and FEATURE SHOTS review page (Dynamic Review Standard v1.1, section 1: Approve / Retake / Change).
+   Derived 2026-12-14 from libs-Tools/review-kit/review-template.html (the concept-art page): the same dark palette, the same saved layout
+   (collection "picks", one doc per picture, doc id = the file stem, fields take/verdict/note/at), the same "Copy verdicts" fallback.
+   The kit has no template for README shots yet (review-kit/README.md, "Not here yet"); this is the lift for it, made for QuestyMcTreasureface's nine shots.
+   Changed from the kit: one card per picture (not three takes of a subject), the picture whole, the claim, what the machine saw per frame, the facts. */
+:root,:root[data-theme]{color-scheme:dark;--bg:#121113;--card:#1c1a1e;--ink:#ece8e1;--mute:#a7a1ab;--line:#2e2b32;--ok:#7a4fb0;--rej:#a3403a;--chg:#a87a1c;--good:#6fae6a;--bad:#d0605a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1180px;margin:0 auto}
+h1,h2{font-family:Georgia,"Times New Roman",serif;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(22px,3vw,30px)}
+.lede{max-width:70ch;color:var(--mute);margin:.6em 0 0}
+.tally{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:18px;font-weight:600}
+.tally span b{font-size:22px;margin-right:4px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.shot{border-top:1px solid var(--line)}
+.shot header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+.shot header .slot{color:var(--mute)}
+.card{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.card[data-v=approve]{outline:3px solid var(--ok)}.card[data-v=retake]{outline:3px solid var(--rej)}.card[data-v=change]{outline:3px solid var(--chg)}
+.card img{display:block;width:100%;height:auto;background:#000;cursor:zoom-in}
+.wait{display:grid;place-items:center;width:100%;aspect-ratio:16/9;background:#0b0a0c;color:var(--mute);font-style:italic;text-align:center;padding:12px}
+.card.pending .vs button{opacity:.45;pointer-events:none}
+.meta{padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.claim{font-weight:600}
+.shows{color:var(--mute);margin:0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:4px 18px;font-size:14px;color:var(--mute);margin:0}
+.facts b{color:var(--ink);font-weight:600}
+.verdictline{font-size:14px;border-left:4px solid var(--line);padding:2px 10px}
+.verdictline.PASS{border-color:var(--good)}.verdictline.FAIL{border-color:var(--bad)}
+.checks{list-style:none;margin:6px 0 0;padding:0;font-size:14px}
+.checks li{padding:2px 0 2px 22px;position:relative}
+.checks li:before{content:"\2713";position:absolute;left:0;color:var(--good)}
+.checks li.no:before{content:"\2717";color:var(--bad)}
+.checks li.soft:before{content:"\2022";color:var(--mute)}
+.checks li span{color:var(--mute)}
+.vs{display:flex;flex-wrap:wrap;gap:8px}
+.vs button{font:600 15px system-ui,"Segoe UI",sans-serif;min-height:44px;padding:0 18px;border-radius:4px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.vs button[aria-pressed=true][data-v=approve]{background:var(--ok);border-color:var(--ok);color:#fff}
+.vs button[aria-pressed=true][data-v=retake]{background:var(--rej);border-color:var(--rej);color:#fff}
+.vs button[aria-pressed=true][data-v=change]{background:var(--chg);border-color:var(--chg);color:#fff}
+.vs button:focus-visible,textarea:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
+textarea{width:100%;min-height:64px;font:16px system-ui,"Segoe UI",sans-serif;padding:8px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink)}
+.saved{font-size:13px;color:var(--mute);min-height:1.2em}
+details{color:var(--mute)}details p{max-width:80ch;margin:.4em 0}
+.note{font-size:14px;color:var(--mute)}
+.warn{background:#2b2414;border:1px solid var(--chg);padding:10px 14px;border-radius:4px;margin-top:16px;display:none}.warn a{color:var(--ink)}
+.tools{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tools button{font:600 15px system-ui,"Segoe UI",sans-serif;min-height:44px;padding:0 16px;border-radius:4px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+#copyout{display:none;margin-top:10px;min-height:160px}
+dialog{border:0;padding:0;background:#000;max-width:96vw;max-height:92vh}dialog img{display:block;max-width:96vw;max-height:92vh}
+dialog::backdrop{background:rgba(0,0,0,.85)}
+@media(max-width:600px){.vs button{flex:1}}
+</style>
+</head>
+<body>
+<section class="band">
+  <h1>__TITLE__</h1>
+  <p class="lede">__LEDE__ For every picture choose <b>Approve</b>, <b>Retake</b> or <b>Change</b>, and say what to change. Only approved pictures are recorded for the store page; a retake is taken again with the same build.</p>
+  <div class="tally" id="tally"></div>
+  <div class="tools"><button type="button" id="copyv">Copy verdicts</button><span class="saved" id="copymsg" role="status"></span></div>
+  <textarea id="copyout" readonly aria-label="Verdicts as text, to paste in the chat"></textarea>
+  <div class="warn" id="warn" role="alert"></div>
+</section>
+<main id="shots"></main>
+<section class="band note">__FOOT__</section>
+<dialog id="zoom"><img id="zoomimg" alt=""></dialog>
+<script type="application/json" id="data">__SHOTS__</script>
+<script>
+{
+const SHOTS=JSON.parse(document.getElementById("data").textContent);
+const TOTAL=__TOTAL__;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const state={};
+const root=document.getElementById("shots");
+const fact=(k,v)=>v?`<span>${esc(k)}: <b>${esc(v)}</b></span>`:"";
+root.innerHTML=SHOTS.map(s=>`
+<section class="band shot" id="s${esc(s.no)}">
+ <header><h2>${esc(s.no)}. ${esc(s.title)}</h2><span class="slot">${esc(s.place)}</span></header>
+ <article class="card${s.image?"":" pending"}" id="p-${esc(s.key)}" data-key="${esc(s.key)}" data-id="${esc(s.no)}">
+  ${s.image?`<img src="${esc(s.image)}" alt="${esc(s.title)}" loading="lazy">`:`<div class="wait">Not taken in this run</div>`}
+  <div class="meta">
+   <div class="claim">Claim on the page: ${esc(s.claim)}</div>
+   <p class="shows">${esc(s.shows)}</p>
+   <div class="facts">${s.facts.map(f=>fact(f[0],f[1])).join("")}</div>
+   ${s.result?`<div class="verdictline ${esc(s.result.verdict)}"><b>${esc(s.result.verdict)}</b> in the autotest run: ${esc(s.result.detail)}</div>`:`<div class="verdictline">No result line for this picture in results.tsv.</div>`}
+   <details${s.checks.some(c=>!c.ok&&!c.soft)?" open":""}><summary>What the machine saw in this frame (${esc(s.checks.filter(c=>c.ok||c.soft).length)} of ${esc(s.checks.length)} checks hold)</summary>
+    <ul class="checks">${s.checks.map(c=>`<li class="${c.ok?(c.soft?"soft":""):(c.soft?"soft":"no")}">${esc(c.check)} <span>${esc(c.seen)}</span></li>`).join("")}</ul></details>
+   <details><summary>What the picture must show, and must not</summary><p><b>Must show.</b> ${esc(s.must_show)}</p><p><b>Must not show.</b> ${esc(s.must_not_show)}</p></details>
+   <details><summary>How it was staged, and the choices made</summary><p>${esc(s.staging)}</p><p>${esc(s.crop)}</p></details>
+   <p class="note">Not judged by a machine: whether the picture looks right, and the frame attestation (no overlay, no names, no paths). Your eyes are the gate.</p>
+   <div class="vs" role="group" aria-label="Verdict for picture ${esc(s.no)}">
+    <button data-v="approve" aria-pressed="false">Approve</button><button data-v="retake" aria-pressed="false">Retake</button><button data-v="change" aria-pressed="false">Change</button></div>
+   <textarea placeholder="What to change, or why (optional)" aria-label="Note for picture ${esc(s.no)}"></textarea>
+   <div class="saved"></div>
+  </div>
+ </article>
+</section>`).join("");
+
+const tally=()=>{const v=Object.values(state).map(x=>x.verdict);const n=t=>v.filter(x=>x===t).length;
+ document.getElementById("tally").innerHTML=`<span><span class="dot" style="background:var(--ok)"></span><b>${n("approve")}</b>approved</span><span><span class="dot" style="background:var(--chg)"></span><b>${n("change")}</b>to change</span><span><span class="dot" style="background:var(--rej)"></span><b>${n("retake")}</b>to retake</span><span><b>${TOTAL-v.filter(Boolean).length}</b>of ${TOTAL} still open</span>`};
+const paint=key=>{const p=document.getElementById("p-"+key);if(!p)return;const s=state[key]||{};p.dataset.v=s.verdict||"";
+ p.querySelectorAll(".vs button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===s.verdict)));
+ const t=p.querySelector("textarea");if(document.activeElement!==t)t.value=s.note||"";};
+tally();
+
+const PAGE_URL=__PAGE_URL__;
+let db=null;const pending={},dirty=new Set();
+const save=key=>{if(!db){dirty.add(key);return}dirty.add(key);const p=document.getElementById("p-"+key),s=state[key]||{};
+ clearTimeout(pending[key]);pending[key]=setTimeout(async()=>{const el=p.querySelector(".saved");el.textContent="Saving…";
+  try{await db.doc("picks/"+key).set({take:key,verdict:s.verdict||"",note:(s.note||"").slice(0,1000),at:new Date().toLocaleString()});el.textContent="Saved";dirty.delete(key);}
+  catch(e){el.textContent="Not saved: "+(e&&e.message?e.message:"storage refused");}},400);};
+
+root.addEventListener("click",e=>{const b=e.target.closest(".vs button");if(b){const key=b.closest(".card").dataset.key;const s=state[key]=state[key]||{};
+  s.verdict=s.verdict===b.dataset.v?"":b.dataset.v;paint(key);tally();save(key);return}
+ const img=e.target.closest(".card img");if(img){const d=document.getElementById("zoom");document.getElementById("zoomimg").src=img.src;try{d.showModal()}catch(_){}}});
+root.addEventListener("input",e=>{if(e.target.tagName!=="TEXTAREA")return;const key=e.target.closest(".card").dataset.key;(state[key]=state[key]||{}).note=e.target.value;save(key)});
+document.getElementById("zoom").addEventListener("click",e=>e.currentTarget.close());
+
+const link=PAGE_URL?` <a href="${PAGE_URL}" target="_blank" rel="noopener">Open the page on claude.ai</a> to save.`:" Open the page from the claude.ai link Claude gave you to save.";
+const warn=cause=>{const w=document.getElementById("warn");w.innerHTML=esc(cause)+link+" Meanwhile use <b>Copy verdicts</b> and paste them in the chat.";w.style.display="block"};
+const ok=()=>{document.getElementById("warn").style.display="none"};
+const timer=setTimeout(()=>warn("The page's storage has not answered after 15 seconds (it can take a minute). Verdicts are not saved yet; they will be once it answers."),15000);
+document.getElementById("copyv").addEventListener("click",async()=>{
+ const lines=[...root.querySelectorAll(".card")].map(p=>{const s=state[p.dataset.key]||{};return`${p.dataset.id}. ${p.dataset.key}: ${s.verdict||"open"}${s.note?` (${s.note.replace(/\s+/g," ").trim()})`:""}`});
+ const NL=String.fromCharCode(10),text=document.querySelector("h1").textContent+NL+lines.join(NL),out=document.getElementById("copyout"),msg=document.getElementById("copymsg");
+ try{await navigator.clipboard.writeText(text);msg.textContent=`Copied ${lines.length} lines. Paste them in the chat.`;out.style.display="none"}
+ catch(_){out.value=text;out.style.display="block";out.focus();out.select();msg.textContent="Select all in the box below and copy it."}});
+(async()=>{try{db=window.claude&&await window.claude.use("db");}catch(_){db=null}
+ if(!db){clearTimeout(timer);warn("This copy cannot save: it is not the published page on claude.ai (a local file or preview), or you are not signed in.");return}
+ dirty.forEach(save);
+ try{db.collection("picks").onSnapshot(snap=>{clearTimeout(timer);ok();
+   (snap.docs||snap).forEach(d=>{const v=typeof d.data==="function"?d.data():d.data;if(!v||!v.take||dirty.has(v.take))return;
+    state[v.take]={verdict:String(v.verdict||""),note:String(v.note||"")};paint(v.take)});tally()},
+  ()=>{clearTimeout(timer);warn("The page's storage refused to load.")});}catch(_){clearTimeout(timer);warn("The page's storage refused to load.")}})();
+}
+</script>
+</body>
+</html>

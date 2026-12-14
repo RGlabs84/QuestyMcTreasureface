@@ -1,0 +1,119 @@
+// The comments of first-steps.json, as the engine tests read it as their fixture ("the shipped quests"); offline check V13 compares it with the
+// shipped file below the header comments. Meadowstead's first quests: one of each kind (a talk, a kill and a collect), texts and names our own.
+{
+  "format": 1,
+  "defaults": {
+    "town": "meadowstead",
+    "visibility": "hidden"
+  },
+  "givers": {
+    "meadowstead_herald": {
+      "name": "The Herald",
+      "role": "Herald@meadowstead"
+    },
+    "meadowstead_huntmaster": {
+      "name": "The Huntmaster",
+      "role": "Huntmaster@meadowstead"
+    },
+    "meadowstead_tanner": {
+      "name": "The Tanner",
+      "role": "Tanner@meadowstead",
+      "nothing_text": "The racks are full for today. Come back a little later."
+    }
+  },
+  "quests": [
+    {
+      "id": "meadowstead_herald_news",
+      "title": "News for the Huntmaster",
+      "giver": "meadowstead_herald",
+      "turn_in": "meadowstead_huntmaster",
+      "text": {
+        "offer": "Welcome to Meadowstead, traveller. The Huntmaster is short of hands this season, and my legs are too old to carry word to the lodge. Would you go and tell him the Herald sent you?",
+        "refuse": "No trouble. I will find another pair of boots for it.",
+        "progress": "The Huntmaster keeps to the hunting lodge at the edge of the meadow. Go and tell him the Herald sent you.",
+        "complete": "The Herald sent you? Then you will do nicely. I have work that needs doing."
+      },
+      "objectives": [
+        {
+          "id": "meet",
+          "talk": {
+            "giver": "meadowstead_huntmaster"
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "coins": 10
+        }
+      ],
+      "next": "meadowstead_huntmaster_boars"
+    },
+    {
+      "id": "meadowstead_huntmaster_boars",
+      "title": "Boars in the Barley",
+      "giver": "meadowstead_huntmaster",
+      "requires": {
+        "completed": [
+          "meadowstead_herald_news"
+        ]
+      },
+      "text": {
+        "offer": "The boars have been rooting up the barley past the fence, and the farmers are losing sleep over it. Bring down five of them and the lodge will pay you fairly.",
+        "refuse": "As you like. The boars will still be there tomorrow.",
+        "progress": "Five boars. Keep your guard up: they charge when cornered.",
+        "complete": "Five boars and hardly a scratch on you. Well hunted."
+      },
+      "objectives": [
+        {
+          "id": "boars",
+          "kill": {
+            "creature": "Boar",
+            "count": 5
+          }
+        }
+      ],
+      "repeat": {
+        "after": "30m"
+      },
+      "rewards": [
+        {
+          "coins": 50
+        },
+        {
+          "skill_xp": {
+            "skill": "Swords",
+            "amount": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "meadowstead_tanner_hides",
+      "title": "Hides for the Drying Racks",
+      "giver": "meadowstead_tanner",
+      "text": {
+        "offer": "My drying racks stand empty and winter is coming. Bring me five deer hides and I will pay you in good coin.",
+        "refuse": "Another time, then.",
+        "progress": "Five hides, no fewer. You will find the deer grazing out on the open meadow.",
+        "complete": "Fine, supple hides. Here is your coin."
+      },
+      "objectives": [
+        {
+          "id": "hides",
+          "collect": {
+            "item": "DeerHide",
+            "count": 5
+          }
+        }
+      ],
+      "repeat": {
+        "after": "1h"
+      },
+      "rewards": [
+        {
+          "coins": 40
+        }
+      ]
+    }
+  ]
+}

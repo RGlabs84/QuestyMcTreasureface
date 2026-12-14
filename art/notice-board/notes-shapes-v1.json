@@ -1,0 +1,41 @@
+{
+  "title": "The notice board: three shapes",
+  "ask": "Pick the shape of the quest notice board, or say what to change. Only a picked take goes on to textures.",
+  "spec": "Admins place it; players read bounties at it. At most 1.8 x 0.7 m and 2.3 to 2.6 m tall, face at eye height, at most 6,000 triangles.",
+  "shape_only": "<b>This is shape only.</b> The colours are flat stand-ins, one per material. Wood grain, tar, rust, rope fibre, stone, stained parchment and the wear in the surfaces all arrive with texturing, which comes back to you on a second page before anything is put in the game.",
+  "lineup": "Left to right: the war camp's Palisade Wall and Weapon Rack (as you picked it), a 1.8 m figure, then takes A, B and C.",
+  "far": "The same three from 20 m, drawn at the size a 1080-line game screen would show them (scroll sideways on a narrow screen):",
+  "foot": "Round 1, shapes. Measured in the modelling tool: no flat or broken faces and no part hanging in the air, in any take. The look in the game is not assessed yet. Stones at the feet need a sixth material beside the five planned (wood, dark wood, iron, parchment, rope).",
+  "cards": [
+    {
+      "title": "Two posts and a roof",
+      "facts": "1.78 x 0.69 x 2.59 m · 5,036 triangles",
+      "points": [
+        "Squared posts with a carved plait and runes, stones at each foot.",
+        "Plank face under a small board roof with crossed gable ends and beast-head beam ends.",
+        "Right half of the face is left clear for a notice drawn later.",
+        "I would still change: the roof boards look tidy next to the rest; the beam-end heads are too small to read past a few metres."
+      ]
+    },
+    {
+      "title": "One carved post",
+      "facts": "1.35 x 0.63 x 2.60 m · 3,962 triangles",
+      "points": [
+        "One thick post with a beast head, a gabled hood and a ring of stones.",
+        "Boards nailed on at three heights, front and back, carried on struts.",
+        "Narrowest of the three; its face has the smallest clear area (0.41 x 0.64 m).",
+        "I would still change: the head is a flat carving, thin from the side; a rounder carved head would be better."
+      ]
+    },
+    {
+      "title": "A frame with hanging boards",
+      "facts": "1.79 x 0.67 x 2.39 m · 5,928 triangles",
+      "points": [
+        "Timber frame on foot beams, carved top beam, crossed brace lashed below.",
+        "Two boards on iron chains, roped to the posts so they hang still.",
+        "One board carries the pinned notices; the other is left clear.",
+        "I would still change: it reads a little more open and lighter than the war camp; a heavier top beam would help."
+      ]
+    }
+  ]
+}

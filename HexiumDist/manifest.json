@@ -1,0 +1,9 @@
+{
+    "name": "QuestyMcTreasureface",
+    "version_number": "0.1.0",
+    "website_url": "https://wubarrk.rossgilsonlabs.dev/",
+    "description": "Quests for your server: givers, a journal, quests your admin writes in plain files, paid hand-ins, treasure maps to dig, kills credited to everyone nearby, progress per character. Ten languages. Peons & Peasants recommended. Server install required.",
+    "dependencies": [
+        "denikson-BepInExPack_Valheim-5.4.2360"
+    ]
+}

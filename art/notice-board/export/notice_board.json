@@ -1,0 +1,97 @@
+{
+ "frame": "Unity: x right, y up, z back; the face (the front) looks to -z. Origin: the post's axis, on the ground.",
+ "size_w_h_d_m": [
+  1.398,
+  2.591,
+  0.637
+ ],
+ "materials": {
+  "Board_Wood": {
+   "d": "textures/board_t23/board_wood_d.png",
+   "n": "textures/board_t23/board_wood_n.png",
+   "m": "textures/board_t23/board_wood_m.png"
+  },
+  "Board_WoodDark": {
+   "d": "textures/board_t23/board_wooddark_d.png",
+   "n": "textures/board_t23/board_wooddark_n.png",
+   "m": "textures/board_t23/board_wooddark_m.png"
+  },
+  "Board_Iron": {
+   "d": "textures/board_t23/board_iron_d.png",
+   "n": "textures/board_t23/board_iron_n.png",
+   "m": "textures/board_t23/board_iron_m.png"
+  },
+  "Board_Parchment": {
+   "d": "textures/board_t23/board_parchment_d.png",
+   "n": "textures/board_t23/board_parchment_n.png",
+   "m": "textures/board_t23/board_parchment_m.png"
+  },
+  "Board_Rope": {
+   "d": "textures/board_t23/board_rope_d.png",
+   "n": "textures/board_t23/board_rope_n.png",
+   "m": "textures/board_t23/board_rope_m.png"
+  },
+  "Board_Stone": {
+   "d": "textures/board_t23/board_stone_d.png",
+   "n": "textures/board_t23/board_stone_n.png",
+   "m": "textures/board_t23/board_stone_m.png"
+  }
+ },
+ "colliders_boxes": {
+  "col_post": {
+   "center": [
+    0.0,
+    1.155,
+    0.0
+   ],
+   "size": [
+    0.32,
+    2.31,
+    0.26
+   ]
+  },
+  "col_face": {
+   "center": [
+    0.0,
+    0.935,
+    -0.145
+   ],
+   "size": [
+    1.21,
+    1.87,
+    0.14
+   ]
+  },
+  "col_back": {
+   "center": [
+    0.015,
+    0.835,
+    0.1415
+   ],
+   "size": [
+    0.87,
+    1.67,
+    0.047
+   ]
+  }
+ },
+ "interaction_point": [
+  -0.21,
+  1.465,
+  -0.2285
+ ],
+ "notice_draw_area": {
+  "centre": [
+   0.29,
+   1.4425,
+   -0.2025
+  ],
+  "width": 0.41,
+  "height": 0.635,
+  "faces": [
+   0,
+   0,
+   -1
+  ]
+ }
+}

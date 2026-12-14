@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- QuestConvert: old YAML quest files to the mod's JSON quest files. A tool of the studio's, never part of the plugin
+       (QuestMod.csproj removes tools\**): it may use YamlDotNet, which the mod may not.
+       Through the gate:  heavy.ps1 4G quest-convert dotnet run -project tools/quest-convert/QuestConvert.csproj -c Release -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <AssemblyName>QuestConvert</AssemblyName>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <OutputPath>bin/</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- libs-Tools beside the repo, or (from a git worktree at .claude\worktrees\<name>) six levels up. Never a junction. -->
+    <LibsTools Condition="'$(LibsTools)' == '' And Exists('$(MSBuildProjectDirectory)/../../../libs-Tools/ServerSync.cs')">$(MSBuildProjectDirectory)/../../../libs-Tools</LibsTools>
+    <LibsTools Condition="'$(LibsTools)' == '' And Exists('$(MSBuildProjectDirectory)/../../../../../../libs-Tools/ServerSync.cs')">$(MSBuildProjectDirectory)/../../../../../../libs-Tools</LibsTools>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="YamlDotNet" Version="16.3.0" />
+    <Reference Include="Newtonsoft.Json"><HintPath>$(LibsTools)/Newtonsoft.Json.dll</HintPath><Private>true</Private></Reference>
+  </ItemGroup>
+</Project>

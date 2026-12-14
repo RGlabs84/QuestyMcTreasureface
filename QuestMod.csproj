@@ -1,0 +1,162 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Modelled on AwayFromHome.csproj (the same references, the same PDB rule, the same linked shared code).
+       The assembly is named QuestMod, not after the mod: the mod's name lives in ModInfo.cs alone. -->
+  <PropertyGroup>
+    <!-- libs-Tools beside the repo; from a git worktree at .claude\worktrees\<name> the same folder is four levels up. NO JUNCTION is ever made
+         for a worktree build (2026-12-13: a recursive delete of a worktree follows a junction and would wipe the real libs-Tools).
+         -p:LibsTools=<path> overrides both. -->
+    <LibsTools Condition="'$(LibsTools)' == '' And Exists('$(MSBuildProjectDirectory)\..\libs-Tools\ServerSync.cs')">$(MSBuildProjectDirectory)\..\libs-Tools</LibsTools>
+    <LibsTools Condition="'$(LibsTools)' == '' And Exists('$(MSBuildProjectDirectory)\..\..\..\..\libs-Tools\ServerSync.cs')">$(MSBuildProjectDirectory)\..\..\..\..\libs-Tools</LibsTools>
+  </PropertyGroup>
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <AssemblyName>QuestMod</AssemblyName>
+    <RootNamespace>QuestMod</RootNamespace>
+    <Description>Quests for Valheim: a quest giver's dialog, a journal and pinned quests on the screen. The server decides, the client shows.</Description>
+    <Version>0.1.0</Version>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <LangVersion>latest</LangVersion>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- CS8632 and CS0618 come from the linked shared files (nullable annotations in ServerSync.cs, an obsolete Unity call):
+         the same two AwayFromHome silences. Nothing of this project's own is silenced. -->
+    <NoWarn>CS8632;CS0618</NoWarn>
+
+    <!-- Studio rule (owner, 2026-11-20): the package ships the PDB that matches the DLL, with no home-folder path in
+         either. SourceLink off: it embeds the home path and the commit. Same settings as AwayFromHome and Let It Grow. -->
+    <Deterministic>true</Deterministic>
+    <DebugType>portable</DebugType>
+    <EnableSourceLink>false</EnableSourceLink>
+    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
+    <PathMap>$(MSBuildProjectDirectory)=QuestMod</PathMap>
+    <PathMap>$(PathMap),$([System.IO.Path]::GetFullPath('$(LibsTools)'))=libs-Tools</PathMap>
+    <PathMap Condition="'$(NuGetPackageRoot)' != ''">$(PathMap),$(NuGetPackageRoot)=nuget</PathMap>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- tools\ holds the test rigs (the offline checks, the client autotest driver): their own projects, never part of the plugin. -->
+    <Compile Remove="tools\**" />
+    <Compile Remove="review*\**" />
+    <!-- Other sessions' git worktrees live under .claude\worktrees and hold whole copies of the source; the art folder holds scripts.
+         Neither is ever part of the plugin. (The SDK leaves dot-folders out by default; this says so on purpose.) -->
+    <Compile Remove=".claude\**" />
+    <Compile Remove="art\**" />
+    <!-- The Unity project (tools\unity-build.ps1) holds editor scripts that need UnityEditor: never part of the plugin. -->
+    <Compile Remove="Unity\**" />
+    <None Remove="Unity\**" />
+    <EmbeddedResource Remove=".claude\**" />
+    <None Remove="tools\**" />
+    <!-- Hard rule 2: the SHARED code, linked, never copied. -->
+    <Compile Include="$(LibsTools)\ServerSync.cs" Link="Libs\ServerSync.cs" />
+    <Compile Include="$(LibsTools)\SharedUI\GiltFrameTheme.cs" Link="Libs\SharedUI\GiltFrameTheme.cs" />
+    <Compile Include="$(LibsTools)\SharedUI\UIFocus.cs" Link="Libs\SharedUI\UIFocus.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 9L: Translations/<Language>/quests.json, embedded, read by QuestLocalization (English is the source). -->
+    <EmbeddedResource Include="Translations\**\quests.json" LogicalName="QuestMod.Translations.$([System.String]::Copy('%(RecursiveDir)').Replace('\','').Replace('/','')).json" />
+    <!-- The starter quests, written into the server's quest folder the first time it is made (Server/ServeRules.EnsureStarter). The same
+         quests as the engine tests' fixture (tools/quest-offline/Engine/fixtures/meadowstead), with this mod's own header; the offline
+         checks (V13) fail if the two ever differ below the header. -->
+    <EmbeddedResource Include="Quests\Server\StarterQuests\first-steps.json" LogicalName="QuestMod.Quests.first-steps.json" />
+    <!-- The example of quest-sets.json (the sets-to-towns mapping file), written beside the quest folder when that folder is first made. -->
+    <EmbeddedResource Include="Quests\Server\StarterQuests\quest-sets.example.json" LogicalName="QuestMod.Quests.quest-sets.example.json" />
+    <!-- The notice board's art (ASSET-001): one LZ4 bundle baked by tools\unity-build.ps1 and committed beside the art. Files are baked into the DLL (the studio's
+         rule); Quests\Server\NoticeBoardPrefab.cs opens it with AssetBundle.LoadFromMemory. A checkout without it still builds: the board then stands as plain
+         boxes and says so (the offline rig's NB lines fail on such a DLL). -->
+    <EmbeddedResource Include="art\notice-board\bundle\questmod_noticeboard" LogicalName="QuestMod.Assets.questmod_noticeboard" Condition="Exists('art\notice-board\bundle\questmod_noticeboard')" />
+    <PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.1" PrivateAssets="all" />
+    <Reference Include="assembly_valheim">
+      <HintPath>$(LibsTools)\assembly_valheim.dll</HintPath>
+      <Publicize>true</Publicize>
+      <Private>false</Private>
+    </Reference>
+    <!-- Valheim's Localization class lives here (publicized for m_translations and m_instance). -->
+    <Reference Include="assembly_guiutils">
+      <HintPath>$(LibsTools)\assembly_guiutils.dll</HintPath>
+      <Publicize>true</Publicize>
+      <Private>false</Private>
+    </Reference>
+    <!-- Chat.m_input is a GuiInputField, which lives here (QuestWindows.TypingInChat). -->
+    <Reference Include="gui_framework">
+      <HintPath>$(LibsTools)\gui_framework.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="assembly_utils">
+      <HintPath>$(LibsTools)\assembly_utils.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="BepInEx">
+      <HintPath>$(LibsTools)\BepInEx.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(LibsTools)\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <!-- PlatformManager: the host's own platform id (Server/ServerGame.cs, as UserInfo.GetLocalUser does). -->
+    <Reference Include="Splatform">
+      <HintPath>$(LibsTools)\Splatform.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <!-- The quest documents are JSON. The game ships Newtonsoft.Json in its own Managed folder since 1.0, client and
+         dedicated server (libs-Tools\REFERENCE-DLL-PROVENANCE.md; both Steam installs listed 2026-12-13). -->
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>$(LibsTools)\Newtonsoft.Json.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>$(LibsTools)\UnityEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(LibsTools)\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.PhysicsModule">
+      <HintPath>$(LibsTools)\UnityEngine.PhysicsModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <!-- AssetBundle.LoadFromMemory: the notice board's embedded art (Quests\Server\NoticeBoardPrefab.cs). -->
+    <Reference Include="UnityEngine.AssetBundleModule">
+      <HintPath>$(LibsTools)\UnityEngine.AssetBundleModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <!-- ServerSync.cs's config-mismatch popup and the gilt frame both touch UI/text types. -->
+    <Reference Include="UnityEngine.UI">
+      <HintPath>$(LibsTools)\UnityEngine.UI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UIModule">
+      <HintPath>$(LibsTools)\UnityEngine.UIModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.IMGUIModule">
+      <HintPath>$(LibsTools)\UnityEngine.IMGUIModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.TextRenderingModule">
+      <HintPath>$(LibsTools)\UnityEngine.TextRenderingModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Unity.TextMeshPro">
+      <HintPath>$(LibsTools)\Unity.TextMeshPro.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.InputLegacyModule">
+      <HintPath>$(LibsTools)\UnityEngine.InputLegacyModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <!-- The offline checks and the client driver are separate assemblies that test the plugin's internal classes. -->
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleTo">
+      <_Parameter1>QuestOffline</_Parameter1>
+    </AssemblyAttribute>
+    <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleTo">
+      <_Parameter1>QuestAutoTest</_Parameter1>
+    </AssemblyAttribute>
+  </ItemGroup>
+
+</Project>

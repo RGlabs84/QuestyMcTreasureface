@@ -1,0 +1,41 @@
+{
+ "ok": true,
+ "tris": 5789,
+ "tris_built": 5789,
+ "verts_built": 8696,
+ "verts_read_back": 8696,
+ "objects": 6,
+ "materials": [
+  "Board_Iron",
+  "Board_Parchment",
+  "Board_Rope",
+  "Board_Stone",
+  "Board_Wood",
+  "Board_WoodDark"
+ ],
+ "size_blender_xyz": [
+  1.398,
+  0.637,
+  2.591
+ ],
+ "min_blender": [
+  -0.7014,
+  -0.32,
+  -0.0
+ ],
+ "max_blender": [
+  0.6962,
+  0.3167,
+  2.5911
+ ],
+ "degenerate_faces": 0,
+ "faces_with_no_uv_area": 0,
+ "one_uv_layer": true,
+ "bounds_drift_m": 0.0,
+ "empties_drift_m": 0.0,
+ "collider_drift_m": 0.0,
+ "maps": 18,
+ "maps_missing": [],
+ "bytes": 303356,
+ "collider_bytes": 13996
+}

@@ -1,0 +1,308 @@
+{
+  "schema": 1,
+  "repo": "https://github.com/RGlabs84/QuestyMcTreasureface",
+  "tag": "v{version}",
+  "status": "PLANNED 2026-12-13 (nine shots after milestones 4 and 5 were added to the page): no picture is taken yet. Every shot below has an empty sha256, an empty date and an empty dll_sha256, and no frame attestation, on purpose: they are filled by the person or rig that takes the picture, and the attestation only by someone who has looked at the frame. The `repo` address is a placeholder until the owner names the public repo. The forge refuses this record until all nine pictures exist (see the report).",
+  "plan": {
+    "new_in": [
+      {
+        "id": "files",
+        "claim": "Quests from files an admin edits",
+        "visible": false,
+        "why": "a folder of text files on the server: nothing of it is drawn in the game"
+      },
+      {
+        "id": "hand-in",
+        "claim": "Hand in what was asked, and be paid",
+        "visible": true
+      },
+      {
+        "id": "kills",
+        "claim": "The server counts the kills",
+        "visible": false,
+        "why": "the server's own count, which a player sees only as a number that moves, shown in the journal and the pins"
+      },
+      {
+        "id": "languages",
+        "claim": "Ten languages",
+        "visible": true
+      },
+      {
+        "id": "server-settings",
+        "claim": "Settings the server owns",
+        "visible": false,
+        "why": "settings in a config file: nothing is drawn in the game"
+      },
+      {
+        "id": "api",
+        "claim": "An API for other mods",
+        "visible": false,
+        "why": "an API for other mods: nothing in the game shows it"
+      },
+      {
+        "id": "treasure-maps",
+        "claim": "Treasure maps",
+        "visible": true
+      },
+      {
+        "id": "marked-givers",
+        "claim": "A notice board you open with the use key",
+        "visible": true
+      }
+    ],
+    "windows": [
+      {
+        "id": "giver-dialog",
+        "claim": "The giver's window shows what the quest says"
+      },
+      {
+        "id": "journal",
+        "claim": "Everything you have taken, and what is left of it"
+      }
+    ]
+  },
+  "shots": [
+    {
+      "status": "taken, approved by the owner",
+      "file": "screenshots/01-pinned-quests-in-the-world.jpg",
+      "sha256": "a07fc69bcbd689bd61d1df702049f011d871ad6ce4f7b75e9e1cc350fd4d775e",
+      "kind": "hero",
+      "covers": "hero",
+      "claim": "pinned to your screen",
+      "shows": "a hunter in a meadow by day, two quests pinned in a see-through panel at the right edge: one a hunt with its count part done, one a delivery",
+      "mod_version": "0.1.0",
+      "game_version": "1.0.32",
+      "resolution": "1920x1080",
+      "method": "autotest",
+      "rig": "tools/quest-autotest/run-autotest.ps1",
+      "date": "2026-12-14",
+      "dll_sha256": "8c029e7e31f2cc9fbba90d2ad1f800d3c79905cb1889e5f11f03624dfc42bc16",
+      "must_show": "One thing in frame: the pinned-quests panel (the mod's own readout) with TWO pinned quests, one hunt with a count part filled (for example 3 of 5 boars) and one delivery, over a clean daylight scene with the player in it. 16:9 and at least 800 px wide once scaled to 960. Taken with the vanilla HUD on or off, whichever shows the panel (it is not drawn when the HUD is hidden).",
+      "must_not_show": "no giver's window or journal open, no console, no debug overlay, no VikingOS HUD clock (it shows a time zone: the owner's answer of 2026-12-14 is to hide it in every shot), no other player's name or chat, no path or address; the player's own name never in frame",
+      "to_take_by": "client autotest, a new phase after phase R: start the starter quests, pin two, frame the player, save the frame",
+      "frame": {
+        "overlay": "subject",
+        "names": "none",
+        "paths": "none",
+        "attested_by": "the integrating session W6, looking at the frame, 2026-12-14; approved by the owner on the review page"
+      },
+      "rebuilt_ok": "Taken on 8c029e7e. Later builds added the notice board, the open quest sets (no quest-sets.json needed) and RegisterAreas; none of that is in this frame (the pinned panel and the dug-up chest are drawn by unchanged code).",
+      "run": "20261214-083043"
+    },
+    {
+      "status": "taken, approved by the owner",
+      "file": "screenshots/02-hand-in-ready.png",
+      "sha256": "461cb837d838543561aee890fb81ed7eed42a72f1013d24f03140b4cf8f1a1f5",
+      "kind": "new-in",
+      "covers": "hand-in",
+      "claim": "Hand in what was asked, and be paid",
+      "shows": "the giver's window on a delivery quest with five of five hides counted, the reward of 40 coins shown and the Complete button ready",
+      "mod_version": "0.1.0",
+      "game_version": "1.0.32",
+      "resolution": "1920x1080",
+      "method": "autotest",
+      "rig": "tools/quest-autotest/run-autotest.ps1",
+      "date": "2026-12-14",
+      "dll_sha256": "53edf9e2bdee634560f74773d56b0eedd86c6ce5e5f76bf7d92c447c3b16504b",
+      "must_show": "The giver's window (gilt frame) on the starter delivery quest 'Hides for the Drying Racks' after the player holds five deer hides: the objective bar full (5 of 5), the reward line showing 40 coins, the Complete button enabled. Best taken in English.",
+      "must_not_show": "no other window open, no console, nothing behind the window that names a player or a path",
+      "to_take_by": "client autotest phase R, at the point R4 (the hand-in with the five hides), before Complete is pressed",
+      "frame": {
+        "overlay": "subject",
+        "names": "none",
+        "paths": "none",
+        "attested_by": "the integrating session W6, looking at the frame, 2026-12-14; approved by the owner on the review page"
+      },
+      "rebuilt_ok": "Taken on 53edf9e2. Later builds refined the giver marks on the client, made the treasure chest the buried chest, added the notice board and the open quest sets; the dialog and journal windows this frame shows are drawn by unchanged code, and the collect counts and giver name it shows were already the fixed ones.",
+      "run": "20261214-071513"
+    },
+    {
+      "status": "taken, approved by the owner",
+      "file": "screenshots/03-dialog-in-german.png",
+      "sha256": "01a936119a5188fc8d1de1cca4e426d59c51a2a9395b45909a51ac5413fdbf6b",
+      "kind": "new-in",
+      "covers": "languages",
+      "claim": "Ten languages",
+      "shows": "the giver's window with its buttons, headings and the engine's own words in German, an offer with Accept and Decline in German",
+      "mod_version": "0.1.0",
+      "game_version": "1.0.32",
+      "resolution": "1920x1080",
+      "method": "autotest",
+      "rig": "tools/quest-autotest/run-autotest.ps1",
+      "date": "2026-12-14",
+      "dll_sha256": "46d5715661a189845e021b846c2a31f0acf6c5ed36146bb303e54b07a6a088f4",
+      "must_show": "The giver's window in German (game language set to German) on an offer from the starter set: the buttons, headings and the footer line in German. The quest's own story text may stay English (the starter set is English), and the shot should show a quest whose button and heading words are the German ones.",
+      "must_not_show": "no console, no other window, no path, no player name",
+      "to_take_by": "client autotest phase R, step R6 (German), with an offer showing rather than the herald's 'nothing' line",
+      "frame": {
+        "overlay": "subject",
+        "names": "none",
+        "paths": "none",
+        "attested_by": "the integrating session W6, looking at the frame, 2026-12-14; approved by the owner on the review page"
+      },
+      "rebuilt_ok": "Taken on 46d57156. Later builds fixed collect counts (the client fills them from the pack), the journal's giver name, the ready state, the marks, the chest and added the board and open sets; this frame shows an offer (0 of 5 is right for an offer), a window or the map pin, none of which those changes alter.",
+      "run": "20261214-061519"
+    },
+    {
+      "status": "taken, approved by the owner",
+      "file": "screenshots/04-chest-dug-up.jpg",
+      "sha256": "df03ccc4ef274e22b2bd913ea6d64fc076949fbe3a69c17c9ce98d90a183294d",
+      "kind": "new-in",
+      "covers": "treasure-maps",
+      "claim": "Dig up a buried chest",
+      "shows": "a treasure chest dug up out of the meadow ground in daylight, half buried in it as the game's own buried chest is, the digger beside it with a pickaxe in hand, nothing else in frame",
+      "mod_version": "0.1.0",
+      "game_version": "1.0.32",
+      "resolution": "1920x1080",
+      "method": "autotest",
+      "rig": "tools/quest-autotest/run-autotest.ps1",
+      "date": "2026-12-14",
+      "dll_sha256": "8c029e7e31f2cc9fbba90d2ad1f800d3c79905cb1889e5f11f03624dfc42bc16",
+      "must_show": "One thing in frame: a level 0 treasure chest dug up and set half into the ground, as the game's own buried chest is (there is no rise: it is there the moment the last blow lands, with the loot-spawn effect), on open meadow in daylight, with the player beside it holding a pickaxe. 16:9 and at least 800 px wide once scaled to 960. Taken on a real dig: a map read, the blows struck, the chest put into the ground by the server (not the admin's quest_treasure_chest).",
+      "must_not_show": "no guardian or other creature in frame, no pinned-quests panel, no console, no debug overlay, no other player's name or chat, no path or address; the player's own name never in frame",
+      "to_take_by": "client autotest, a new treasure phase after phase R: have the admin give the player a level 0 map (quest_treasure_give 0), read it, walk to the spot, strike it with a pickaxe until the chest is dug up, save the frame in its first seconds (before its guardians would come)",
+      "frame": {
+        "overlay": "none",
+        "names": "none",
+        "paths": "none",
+        "attested_by": "the integrating session W6, looking at the frame, 2026-12-14; approved by the owner on the review page"
+      },
+      "rebuilt_ok": "Taken on 8c029e7e. Later builds added the notice board, the open quest sets (no quest-sets.json needed) and RegisterAreas; none of that is in this frame (the pinned panel and the dug-up chest are drawn by unchanged code).",
+      "run": "20261214-083043"
+    },
+    {
+      "status": "taken, approved by the owner",
+      "file": "screenshots/05-marked-object-hover.jpg",
+      "sha256": "c513de50f46788aea361836ec0b87930c08dbc073e0ebb9e2c61b020215c9f72",
+      "kind": "new-in",
+      "covers": "marked-givers",
+      "claim": "A notice board you open with the use key",
+      "shows": "the notice board under the crosshair on clear ground, with its name, the use key, the word Quests and a line saying it has work for you, close enough to use",
+      "mod_version": "0.1.0",
+      "game_version": "1.0.32",
+      "resolution": "1920x1080",
+      "method": "autotest",
+      "rig": "tools/quest-autotest/run-autotest.ps1",
+      "date": "2026-12-14",
+      "dll_sha256": "14c2eabb298133047f5bf9db663e5466f761276ef785a129933658d31741a183",
+      "must_show": "One thing in frame: the mod's notice board (ASSET-001), placed by an admin and bound as a giver, under the crosshair, with its name 'Notice board' and the mod's two lines under it: the yellow use key with the word Quests, and 'Has work for you'. Taken in English, in daylight, with the player within the giver's range and a quest on offer, on clear ground: the grass round the board and on the way to the camera is cleared (the board's own height keeps its face above any grass left), and the camera is close. Retaken on the board 2026-12-14 (the owner on round 3's sign: \"didnt we design a sign post/message board looking thing for this?\").",
+      "must_not_show": "no giver window open, no console, no debug overlay, no VikingOS HUD clock, no pinned-quests panel over the hover text, no other player's name or chat, no path or address; the player's own name never in frame",
+      "to_take_by": "client autotest phase S (-Shots -ShotsOnly 05): the notice board stands as the herald, bound with quest_bindzdo, on ground cleared of grass; face it within range with a quest on offer and save the frame while the hover line shows. Taken in the same session: review-board-placed (phase S, the board as placed, three-quarter, midday) and review-board-menu (phase B, the build menu on the board), both for the lead's art page, not the store",
+      "frame": {
+        "overlay": "subject",
+        "names": "none",
+        "paths": "none",
+        "attested_by": "the integrating session W6, looking at the frame, 2026-12-14; approved by the owner on the review page"
+      },
+      "run": "20261214-094621"
+    },
+    {
+      "status": "taken, approved by the owner",
+      "file": "screenshots/06-giver-window-offer.png",
+      "sha256": "08df094622b5692f448f0860bc587d7437ebe668f158a43961319de73af6a180",
+      "kind": "window",
+      "covers": "giver-dialog",
+      "claim": "The giver's window shows what the quest says",
+      "shows": "the giver's window offering the hunt quest: its story, its step with a count, its rewards, and the Accept and Decline buttons",
+      "mod_version": "0.1.0",
+      "game_version": "1.0.32",
+      "resolution": "1920x1080",
+      "method": "autotest",
+      "rig": "tools/quest-autotest/run-autotest.ps1",
+      "date": "2026-12-14",
+      "dll_sha256": "46d5715661a189845e021b846c2a31f0acf6c5ed36146bb303e54b07a6a088f4",
+      "must_show": "The giver's window in English on an offer (the starter hunt 'Boars in the Barley', or the delivery): the story text, the step and its count, the coin and skill rewards, Accept and Decline. A different quest from shot 02, so the two do not repeat.",
+      "must_not_show": "no other window, no console, no path or name",
+      "to_take_by": "client autotest phase R, after the huntmaster's giver is bound and the first quest is done",
+      "frame": {
+        "overlay": "subject",
+        "names": "none",
+        "paths": "none",
+        "attested_by": "the integrating session W6, looking at the frame, 2026-12-14; approved by the owner on the review page"
+      },
+      "rebuilt_ok": "Taken on 46d57156. Later builds fixed collect counts (the client fills them from the pack), the journal's giver name, the ready state, the marks, the chest and added the board and open sets; this frame shows an offer (0 of 5 is right for an offer), a window or the map pin, none of which those changes alter.",
+      "run": "20261214-061519"
+    },
+    {
+      "status": "taken, approved by the owner",
+      "file": "screenshots/07-the-journal.png",
+      "sha256": "08c364341e278505f1777450d21a22b90e729a2de3ddc5edeb98ea29e2aba405",
+      "kind": "window",
+      "covers": "journal",
+      "claim": "Everything you have taken, and what is left of it",
+      "shows": "the journal open on a quest in progress: its giver, where to hand it in, its steps with a bar part filled, and its reward",
+      "mod_version": "0.1.0",
+      "game_version": "1.0.32",
+      "resolution": "1920x1080",
+      "method": "autotest",
+      "rig": "tools/quest-autotest/run-autotest.ps1",
+      "date": "2026-12-14",
+      "dll_sha256": "53edf9e2bdee634560f74773d56b0eedd86c6ce5e5f76bf7d92c447c3b16504b",
+      "must_show": "The journal (gilt frame) in English with the Active tab selected and one quest picked: giver, hand-in place, story, a step with a partly filled bar, the reward. A tick (pin) on the quest is welcome.",
+      "must_not_show": "no pinned-quests panel behind it if it hides the window's edge, no console, no path or name",
+      "to_take_by": "client autotest phase R or Q: open the journal with the quest in progress, pick it, save the frame",
+      "frame": {
+        "overlay": "subject",
+        "names": "none",
+        "paths": "none",
+        "attested_by": "the integrating session W6, looking at the frame, 2026-12-14; approved by the owner on the review page"
+      },
+      "rebuilt_ok": "Taken on 53edf9e2. Later builds refined the giver marks on the client, made the treasure chest the buried chest, added the notice board and the open quest sets; the dialog and journal windows this frame shows are drawn by unchanged code, and the collect counts and giver name it shows were already the fixed ones.",
+      "run": "20261214-071513"
+    },
+    {
+      "status": "taken, approved by the owner",
+      "file": "screenshots/08-journal-in-japanese.png",
+      "sha256": "2337c3b7d5885229fa62fffe3269fc9c3ae9b0018c5fdcd5bb37d876a1c8dc89",
+      "kind": "feature",
+      "covers": "journal-japanese",
+      "claim": "The journal in Japanese",
+      "shows": "the journal window with its tabs, buttons and labels in Japanese script, a quest picked",
+      "mod_version": "0.1.0",
+      "game_version": "1.0.32",
+      "resolution": "1920x1080",
+      "method": "autotest",
+      "rig": "tools/quest-autotest/run-autotest.ps1",
+      "date": "2026-12-14",
+      "dll_sha256": "53edf9e2bdee634560f74773d56b0eedd86c6ce5e5f76bf7d92c447c3b16504b",
+      "must_show": "The journal in Japanese (game language set to Japanese) with a quest picked: the tab names, the labels and the buttons in Japanese script, none cut off. Shown inside a details block on the page.",
+      "must_not_show": "no tofu boxes or bare token codes like [qst_...], no console, no path or name",
+      "to_take_by": "client autotest phase R, step R7 (Japanese), with a quest in the journal",
+      "frame": {
+        "overlay": "subject",
+        "names": "none",
+        "paths": "none",
+        "attested_by": "the integrating session W6, looking at the frame, 2026-12-14; approved by the owner on the review page"
+      },
+      "rebuilt_ok": "Taken on 53edf9e2. Later builds refined the giver marks on the client, made the treasure chest the buried chest, added the notice board and the open quest sets; the dialog and journal windows this frame shows are drawn by unchanged code, and the collect counts and giver name it shows were already the fixed ones.",
+      "run": "20261214-071513"
+    },
+    {
+      "status": "taken, approved by the owner",
+      "file": "screenshots/09-treasure-map-pin.png",
+      "sha256": "f96eaec396aade6e8214acfd06ae06121b160bc4b65132451ea09cbf9e412cb1",
+      "kind": "feature",
+      "covers": "treasure-map-pin",
+      "claim": "its spot is pinned on your map",
+      "shows": "the large map open on a pin the read treasure map put down, the pin named after the map, the player's explored ground round it",
+      "mod_version": "0.1.0",
+      "game_version": "1.0.32",
+      "resolution": "1920x1080",
+      "method": "autotest",
+      "rig": "tools/quest-autotest/run-autotest.ps1",
+      "date": "2026-12-14",
+      "dll_sha256": "46d5715661a189845e021b846c2a31f0acf6c5ed36146bb303e54b07a6a088f4",
+      "must_show": "The large map (Valheim's own) open with one pin, put there by reading a treasure map, labelled with the map's name (for example Meadows Treasure Map), centred on the pin, with explored ground around it. Taken in English.",
+      "must_not_show": "no other pins that name a player or a place a person typed, no console, no debug overlay, no player name in the map's player list, no path or address",
+      "to_take_by": "client autotest, the treasure phase: read the level 0 map (the large map opens on the spot when Open Map When Read is on), save the frame",
+      "frame": {
+        "overlay": "subject",
+        "names": "none",
+        "paths": "none",
+        "attested_by": "the integrating session W6, looking at the frame, 2026-12-14; approved by the owner on the review page"
+      },
+      "rebuilt_ok": "Taken on 46d57156. Later builds fixed collect counts (the client fills them from the pack), the journal's giver name, the ready state, the marks, the chest and added the board and open sets; this frame shows an offer (0 of 5 is right for an offer), a window or the map pin, none of which those changes alter.",
+      "run": "20261214-061519"
+    }
+  ]
+}

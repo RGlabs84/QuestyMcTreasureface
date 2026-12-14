@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- QuestOffline: Order of Ops step 3, offline checks against the BUILT QuestMod.dll (no game, no Unity player).
+       Modelled on AwayFromHome's tools/afh-offline. It runs the reader's self-test and drives the server's rules and the
+       test book directly.
+       Through the gate:  heavy.ps1 4G quest-offline dotnet run -project tools/quest-offline/QuestOffline.csproj -c Release
+       Exit 0 PASS, 1 FAIL. Never ships (QuestMod.csproj removes tools\**). -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <AssemblyName>QuestOffline</AssemblyName>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <OutputPath>bin/</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- libs-Tools beside the repo, or (from a git worktree at .claude\worktrees\<name>) six levels up. Never a junction. -->
+    <LibsTools Condition="'$(LibsTools)' == '' And Exists('$(MSBuildProjectDirectory)/../../../libs-Tools/ServerSync.cs')">$(MSBuildProjectDirectory)/../../../libs-Tools</LibsTools>
+    <LibsTools Condition="'$(LibsTools)' == '' And Exists('$(MSBuildProjectDirectory)/../../../../../../libs-Tools/ServerSync.cs')">$(MSBuildProjectDirectory)/../../../../../../libs-Tools</LibsTools>
+    <ModDll>$(MSBuildProjectDirectory)/../../bin/Release/net48/QuestMod.dll</ModDll>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- The mod names this assembly in InternalsVisibleTo, so its internal classes are reached as written. -->
+    <Reference Include="QuestMod"><HintPath>$(ModDll)</HintPath><Private>true</Private></Reference>
+    <Reference Include="Mono.Cecil"><HintPath>$(LibsTools)/Mono.Cecil.dll</HintPath><Private>true</Private></Reference>
+    <Reference Include="Newtonsoft.Json"><HintPath>$(LibsTools)/Newtonsoft.Json.dll</HintPath><Private>true</Private></Reference>
+    <Reference Include="BepInEx"><HintPath>$(LibsTools)/BepInEx.dll</HintPath><Private>true</Private></Reference>
+    <Reference Include="0Harmony"><HintPath>$(LibsTools)/0Harmony.dll</HintPath><Private>true</Private></Reference>
+    <Reference Include="UnityEngine"><HintPath>$(LibsTools)/UnityEngine.dll</HintPath><Private>true</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(LibsTools)/UnityEngine.CoreModule.dll</HintPath><Private>true</Private></Reference>
+  </ItemGroup>
+</Project>
