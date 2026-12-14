@@ -1,8 +1,14 @@
 # Changelog
 
-## [0.1.0] - 2026-12-14
+## [0.1.1] - 2026-12-14
 
-Nothing of this mod is published. This file starts with the first change made on a studio standard's amendment.
+- Fix: once a quest set was mapped (by an area another mod registered with `RegisterAreas`, or by a `quest-sets.json` area), a giver bound with `quest_bind` or `quest_bindzdo` with no town
+  (`-`) offered that set nowhere, not even standing inside the circle. A marked object bound with no town now counts as standing in the area its place falls in, as a registered person does
+  (where its object stands now when that is loaded, else where it was bound), and follows the areas when they are registered, replaced or cleared. A giver bound to an explicit town keeps that
+  town: the admin's binding wins. A set nothing maps stays open to every giver of its jobs, as before. Found by TerritorySmellatory's client run; checked offline (N36 to N40) and shown in a real game with TerritorySmellatory 0.7.3 (22 of 22).
+- README: the page now says Peons & Peasants 0.1.2 and VikingOS 0.13.0 call the API and were tested with this version (it still said they were not released).
+
+## [0.1.0] - 2026-12-14
 
 - Quests work out of the box, with no `quest-sets.json` (the owner, 2026-12-14: "i want it to work out of the box"). A quest set that no `quest-sets.json` entry and no registered area maps is
   now offered by every giver whose job a quest of that set names, wherever they stand (a Peons & Peasants townsperson of that job, or an object bound with `quest_bind <id> <job>`); it used

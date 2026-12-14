@@ -6,9 +6,9 @@
   says "planned" on each), so the forge refuses to write the page until the client autotest has taken them on the release build and the
   owner has approved each on a review page.
   What this page may claim is what the code does TODAY (DESIGN.md, DESIGN-CHECK.tsv, PLAN.md milestones 1 to 5; milestones 4 and 5 are built and
-  tested offline, and have not run in a game yet). Planned and unbuilt: the Peons & Peasants townsfolk as givers (waits on that mod's next
-  version calling the API), the 286 community quests (6, waits on the author's leave: NOT in this version and not named as included), the VikingOS
-  and Peons & Peasants halves of the API (7), generated bounties and the notice board (8). They appear below only in "NOT YET", as planned.
+  tested in the game, 2026-12-14). Peons & Peasants 0.1.2 and VikingOS 0.13.0 are released and call the API; both were loaded in this
+  version's client tests. Planned and unbuilt: the 286 community quests (6, waits on the author's leave: NOT in this version and not named as
+  included) and the generated bounties (8). They appear below only in "NOT YET", as planned.
   Every number the page quotes from the code comes through {{gen ...}} (readme_gen.py reads Configuration/QuestConfig*.cs and a few constants); the
   offline line G3 fails until every setting of QuestConfig*.cs is on the page as {{key ...}}. The starter quests' and givers' names are another
   hand's work: leave them as they are written.
@@ -71,7 +71,7 @@ Quests are plain text files an admin edits, so a server can have any quests it l
 | 🧍 | you play **single player** or host your own world | your own game is the server: install it as you would for yourself. |
 | 🗣️ | you wonder how a giver is **opened** | an admin turns a placed object into a giver; you walk up to it and press the use key, and a line under it says what it has for you. The console command `quest_talk` opens the same window. See "The givers" below. |
 | 📂 | you run a **server** and want quests | do nothing: the starter set is written to the server's quest folder the first time. Add your own files beside it. |
-| 🧑‍🌾 | you want **townsfolk** to give the quests | Peons & Peasants is recommended, never required. This mod's side is built: a mod can register its people as givers through the API. Peons & Peasants does not yet, so for now an admin marks objects. Not yet. |
+| 🧑‍🌾 | you want **townsfolk** to give the quests | Peons & Peasants (0.1.2 or later) is recommended, never required: its townsfolk register as givers through the API, and a Tanner, a Herald or a Huntmaster gives the quests of their job, with Peons' own ring over their head. Without it, an admin places a notice board or marks an object. |
 | 💾 | you worry about **progress** | it is saved beside the world, per character, and survives a restart. |
 
 ---
@@ -291,9 +291,7 @@ Everything here is planned. None of it is in 0.1.0.
 
 | Planned | State |
 |---|---|
-| 🧑‍🌾 **townsfolk as givers** | people from Peons & Peasants giving the quests, marked so you can see who has one. This mod's side is built and waits for Peons & Peasants' next version to register its people |
 | 📋 **bounties made from the world, on the notice board** | three offers a day, paid in coins and sometimes a treasure map. The board itself is in 0.1.0; the bounties are not |
-| 🔌 **VikingOS** | reading the journal and drawing the pinned quests in its own widget, through the API. The API's side is there; VikingOS's is not released |
 
 ---
 
@@ -387,8 +385,8 @@ An admin can switch off every registered quest with {{key Outside Quests}}, or o
 
 | Mod | How they get on |
 |---|---|
-| 🧑‍🌾 **Peons & Peasants** | **recommended, not required.** This mod runs alone, with givers an admin marks. Its townsfolk can give the quests once its next version registers them through the API; this mod's side is built, and that version is not released |
-| 🪟 **VikingOS** | not needed. This mod calls no other mod. A VikingOS that reads quests through the API can draw the journal and the pins itself; that version is not released |
+| 🧑‍🌾 **Peons & Peasants** | **recommended, not required.** From 0.1.2 its townsfolk give the quests: they register as givers through the API, show their own ring when they have work, open this mod's dialog on the use key and take the hand-in, and those placed in a saved world come back after it loads. Tested together for this version. Without it, an admin places a notice board or marks objects |
+| 🪟 **VikingOS** | not needed, and it works with it: from 0.13.0 VikingOS reads the journal through the API and draws the pinned quests in its own widget, with the same counts. Tested together for this version. This mod calls no other mod |
 | ⚙️ **Configuration Manager** | settings show there. The server's are locked for anyone who is not an admin |
 
 ---

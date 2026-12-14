@@ -450,6 +450,8 @@ should be able to say which quest set belongs to which part of the world. Two th
 whose job a quest of that set names offers it, wherever they stand and whatever town or set they are in. `quest-sets.json` is optional and only narrows: once a set IS
 mapped (by the file or by a registered area), only the givers inside its towns and areas offer it. The starter quests need no file: a Herald, Huntmaster or Tanner of
 ANY town (a Peons & Peasants townsperson of that job, or an object an admin bound with `quest_bind <id> <job>`) offers the Meadowstead set.
+A marked object bound with no town (`quest_bind <id> <job> -`) counts as standing in the area its place falls in, so once a set is mapped it offers it inside that set's
+circles and not outside them; an object bound to an explicit town keeps that town, wherever it stands.
 
 ```csharp
 // RUNS ON THE SERVER ONLY. THE SERVER DECIDES. Contract line (the 46th):  method Boolean RegisterAreas(System.String, System.String)

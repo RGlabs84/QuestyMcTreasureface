@@ -14,7 +14,7 @@
     <AssemblyName>QuestMod</AssemblyName>
     <RootNamespace>QuestMod</RootNamespace>
     <Description>Quests for Valheim: a quest giver's dialog, a journal and pinned quests on the screen. The server decides, the client shows.</Description>
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <LangVersion>latest</LangVersion>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>

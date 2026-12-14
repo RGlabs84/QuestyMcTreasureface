@@ -83,6 +83,10 @@ namespace QuestMod.Quests.Server
             }
         }
 
+        /// <summary>NpcDirectory.SetAt: the set the mapping gives a place on the ground (a marked object bound with no town), null for none. Read through Map, so a registration made
+        /// since the last look is seen at once and a marked object follows the areas as a registered person does (Areas.Version moves Version, the marks wait on it).</summary>
+        internal string SetAt(float x, float z) => Map.SetOf("", true, x, z);
+
         /// <summary>The file as read (null text: not there). Cheap; the mapping is rebuilt the next time it is needed.</summary>
         internal void SetSets(SetFile file)
         {

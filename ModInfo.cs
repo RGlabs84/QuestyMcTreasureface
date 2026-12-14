@@ -16,7 +16,7 @@ namespace QuestMod
     {
         public const string Name = "QuestyMcTreasureface";
         public const string Guid = "wubarrk.questymctreasureface";
-        public const string Version = "0.1.0";
+        public const string Version = "0.1.1";
 
         // BepInEx/config/<ConfigFolder>/Translations/<Language>/*.json
         public const string ConfigFolder = Name;

@@ -1087,6 +1087,98 @@ namespace QuestMod.Offline
                     "N35", "a quest-sets.json that is not JSON maps nothing and says so (every set is then open), while an area another mod registered still maps its set: the baker inside the circle offers, the one outside does not",
                     $"inside {kin}, outside {kout}; says invalid JSON {said.Contains("is not valid JSON")}, says every set is offered {said.Contains("every set is offered")}");
             }
+
+            // N36-N40: A MARKED OBJECT BOUND WITH NO TOWN STANDS IN THE AREA ITS PLACE FALLS IN (found in a real game, 2026-12-14: with "meadowstead" mapped by a registered area, a sign bound with
+            // `quest_bind <id> <job> -` offered nothing, not even inside the circle). A giver bound to an explicit town keeps that town: the admin's binding wins.
+
+            // N36: a set mapped by a REGISTERED area: the no-town marked object inside the circle offers (and shows its mark), the one outside does not, and the mapping gives the one inside its set.
+            {
+                GiverHub hub = NewHub();
+                hub.Areas.Register(AreaOwner, AreasJson(("set01", "Harbour", 100, 100, 50)), true);
+                var br = new Rig(hub, sets: null);
+                BoundGiverRules.Bind(br.S.Disk.Store, "b.in", "Baker", "", "A sign inside the circle", "sign", 61, 6001, 110, 30, 100, out _);
+                BoundGiverRules.Bind(br.S.Disk.Store, "b.out", "Baker", "", "A sign far outside it", "sign", 62, 6002, 5000, 30, 5000, out _);
+                br.S.MarkChanged();
+                bool bin = OffersAt(br, A, "b.in", 110, 100, "n_bread"), bout = OffersAt(br, A, "b.out", 5000, 5000, "n_bread");
+                MarkTable t = br.Book.MarksFor(A);
+                string setIn = br.Book.Npcs.Find("b.in")?.Town, setOut = br.Book.Npcs.Find("b.out")?.Town;
+                check(bin && !bout && KindAt(t, "b.in") == GiverKind.Offer && KindAt(t, "b.out") == 0 && setIn == "set01" && setOut == "",
+                    "N36", "a set mapped by a registered area is offered by a marked object bound with no town that stands inside the circle (and it shows an offer mark), and not by one that stands outside it",
+                    $"inside {bin}, outside {bout}; marks {KindAt(t, "b.in")}/{KindAt(t, "b.out")}; sets '{setIn}' / '{setOut}'");
+            }
+
+            // N37: the same with an area of quest-sets.json (no registered area): inside offers, outside does not.
+            {
+                GiverHub hub = NewHub();
+                const string areaFile = @"{ ""format"": 1, ""sets"": [ { ""set"": ""set01"", ""area"": { ""x"": 100, ""z"": 100, ""radius"": 50 } } ] }";
+                var fr = new Rig(hub, sets: areaFile);
+                BoundGiverRules.Bind(fr.S.Disk.Store, "f.in", "Baker", "", "A sign inside the circle", "sign", 63, 6003, 110, 30, 100, out _);
+                BoundGiverRules.Bind(fr.S.Disk.Store, "f.out", "Baker", "", "A sign far outside it", "sign", 64, 6004, 5000, 30, 5000, out _);
+                fr.S.MarkChanged();
+                bool fin = OffersAt(fr, A, "f.in", 110, 100, "n_bread"), fout = OffersAt(fr, A, "f.out", 5000, 5000, "n_bread");
+                MarkTable t = fr.Book.MarksFor(A);
+                check(fin && !fout && KindAt(t, "f.in") == GiverKind.Offer && KindAt(t, "f.out") == 0,
+                    "N37", "a set mapped by a quest-sets.json area is offered by a marked object bound with no town that stands inside the circle, and not by one outside it",
+                    $"inside {fin}, outside {fout}; marks {KindAt(t, "f.in")}/{KindAt(t, "f.out")}");
+            }
+
+            // N38: a marked object bound to an EXPLICIT town keeps it, wherever it stands: the admin's binding wins (bound to set01 it offers set01 from far outside the circle, and it is not moved by the area it stands in).
+            {
+                GiverHub hub = NewHub();
+                hub.Areas.Register(AreaOwner, AreasJson(("set01", "Harbour", 100, 100, 50), ("set02", "Far", 5000, 5000, 50)), true);
+                var er = new Rig(hub, sets: null);
+                BoundGiverRules.Bind(er.S.Disk.Store, "e.named", "Baker", "set01", "A sign bound to set01, far outside its circle", "sign", 65, 6005, 5000, 30, 5000, out _);
+                BoundGiverRules.Bind(er.S.Disk.Store, "e.other", "Baker", "set02", "A sign bound to set02, standing inside set01's circle", "sign", 66, 6006, 110, 30, 100, out _);
+                er.S.MarkChanged();
+                bool named = OffersAt(er, A, "e.named", 5000, 5000, "n_bread"), other = OffersAt(er, A, "e.other", 110, 100, "n_bread");
+                string townNamed = er.Book.Npcs.Find("e.named")?.Town, townOther = er.Book.Npcs.Find("e.other")?.Town;
+                check(named && !other && townNamed == "set01" && townOther == "set02",
+                    "N38", "a marked object bound to an explicit town keeps it: the baker bound to set01 offers set01's bread from far outside the circle, the one bound to set02 does not offer it from inside set01's circle, and neither town is changed by where the object stands",
+                    $"bound to set01, outside: {named}; bound to set02, inside set01's circle: {other}; towns '{townNamed}' / '{townOther}'");
+            }
+
+            // N39: a set nothing maps stays OPEN to a marked object with no town (the out-of-the-box rule), wherever it stands.
+            {
+                GiverHub hub = NewHub();
+                var ur = new Rig(hub, sets: null);
+                BoundGiverRules.Bind(ur.S.Disk.Store, "o.far", "Baker", "", "A sign anywhere", "sign", 67, 6007, 5000, 30, 5000, out _);
+                BoundGiverRules.Bind(ur.S.Disk.Store, "o.near", "Baker", "", "A sign at the origin", "sign", 68, 6008, 110, 30, 100, out _);
+                ur.S.MarkChanged();
+                bool far = OffersAt(ur, A, "o.far", 5000, 5000, "n_bread"), near = OffersAt(ur, A, "o.near", 110, 100, "n_bread");
+                MarkTable t = ur.Book.MarksFor(A);
+                check(far && near && KindAt(t, "o.far") == GiverKind.Offer && KindAt(t, "o.near") == GiverKind.Offer,
+                    "N39", "with the set mapped by nothing a marked object bound with no town offers it wherever it stands (the out-of-the-box rule is unchanged)",
+                    $"far {far}, near {near}; marks {KindAt(t, "o.far")}/{KindAt(t, "o.near")}");
+            }
+
+            // N40: the marked object follows the areas live: open before a registration, narrowed to the circle by it, moved with the circle when it is replaced, open again when the areas are cleared.
+            {
+                GiverHub hub = NewHub();
+                var lr = new Rig(hub, sets: null);
+                BoundGiverRules.Bind(lr.S.Disk.Store, "l.a", "Baker", "", "A sign at (110, 100)", "sign", 69, 6009, 110, 30, 100, out _);
+                BoundGiverRules.Bind(lr.S.Disk.Store, "l.b", "Baker", "", "A sign at (5000, 5000)", "sign", 70, 6010, 5000, 30, 5000, out _);
+                lr.S.MarkChanged();
+                bool openA = OffersAt(lr, A, "l.a", 110, 100, "n_bread"), openB = OffersAt(lr, A, "l.b", 5000, 5000, "n_bread");
+                MarkTable m0 = lr.Book.MarksFor(A);
+                hub.Areas.Register(AreaOwner, AreasJson(("set01", "Harbour", 100, 100, 50)), true);
+                bool narrowA = OffersAt(lr, A, "l.a", 110, 100, "n_bread"), narrowB = OffersAt(lr, A, "l.b", 5000, 5000, "n_bread");
+                lr.Clock.Advance(2);   // a table is never worked out twice within a second (EngineQuestBook.MarkMinGapSeconds)
+                MarkTable m1 = lr.Book.MarksFor(A);
+                hub.Areas.Register(AreaOwner, AreasJson(("set01", "Moved", 5000, 5000, 50)), true);
+                bool movedA = OffersAt(lr, A, "l.a", 110, 100, "n_bread"), movedB = OffersAt(lr, A, "l.b", 5000, 5000, "n_bread");
+                lr.Clock.Advance(2);   // a table is never worked out twice within a second (EngineQuestBook.MarkMinGapSeconds)
+                MarkTable m2 = lr.Book.MarksFor(A);
+                hub.Areas.Register(AreaOwner, "[]", true);
+                bool clearA = OffersAt(lr, A, "l.a", 110, 100, "n_bread"), clearB = OffersAt(lr, A, "l.b", 5000, 5000, "n_bread");
+                lr.Clock.Advance(2);   // a table is never worked out twice within a second (EngineQuestBook.MarkMinGapSeconds)
+                MarkTable m3 = lr.Book.MarksFor(A);
+                check(openA && openB && KindAt(m0, "l.a") == GiverKind.Offer && KindAt(m0, "l.b") == GiverKind.Offer
+                      && narrowA && !narrowB && KindAt(m1, "l.a") == GiverKind.Offer && KindAt(m1, "l.b") == 0
+                      && !movedA && movedB && KindAt(m2, "l.a") == 0 && KindAt(m2, "l.b") == GiverKind.Offer
+                      && clearA && clearB && KindAt(m3, "l.a") == GiverKind.Offer && KindAt(m3, "l.b") == GiverKind.Offer,
+                    "N40", "a marked object with no town follows the registered areas live: both offer while the set is open, only the one in the circle once it is registered, only the other once the circle is replaced by one around it, both again when the areas are cleared (the marks follow each change)",
+                    $"open {openA}/{openB}; registered {narrowA}/{narrowB}; replaced {movedA}/{movedB}; cleared {clearA}/{clearB}; marks {KindAt(m0, "l.a")}{KindAt(m0, "l.b")} {KindAt(m1, "l.a")}{KindAt(m1, "l.b")} {KindAt(m2, "l.a")}{KindAt(m2, "l.b")} {KindAt(m3, "l.a")}{KindAt(m3, "l.b")}");
+            }
         }
 
         static string Extract(string text, string from)

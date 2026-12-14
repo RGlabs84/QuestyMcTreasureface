@@ -86,8 +86,12 @@
         "paths": "none",
         "attested_by": "the integrating session W6, looking at the frame, 2026-12-14; approved by the owner on the review page"
       },
-      "rebuilt_ok": "Taken on 8c029e7e. Later builds added the notice board, the open quest sets (no quest-sets.json needed) and RegisterAreas; none of that is in this frame (the pinned panel and the dug-up chest are drawn by unchanged code).",
-      "run": "20261214-083043"
+      "rebuilt_ok": "Taken on 8c029e7e. Later builds added the notice board, the open quest sets (no quest-sets.json needed) and RegisterAreas; none of that is in this frame (the pinned panel and the dug-up chest are drawn by unchanged code). 0.1.1 (DLL 0310004e) adds only the bound-giver area rule and the version number; nothing in this frame comes from either.",
+      "run": "20261214-083043",
+      "still_true_in": [
+        "0.1.1"
+      ],
+      "still_true_note": "0.1.1 changes only two things: a giver bound with no town now takes the quest set of the area it stands in, and the README's partner lines. Neither is in this frame (checked by the integrating session on 2026-12-14)."
     },
     {
       "status": "taken, approved by the owner",
@@ -113,8 +117,12 @@
         "paths": "none",
         "attested_by": "the integrating session W6, looking at the frame, 2026-12-14; approved by the owner on the review page"
       },
-      "rebuilt_ok": "Taken on 53edf9e2. Later builds refined the giver marks on the client, made the treasure chest the buried chest, added the notice board and the open quest sets; the dialog and journal windows this frame shows are drawn by unchanged code, and the collect counts and giver name it shows were already the fixed ones.",
-      "run": "20261214-071513"
+      "rebuilt_ok": "Taken on 53edf9e2. Later builds refined the giver marks on the client, made the treasure chest the buried chest, added the notice board and the open quest sets; the dialog and journal windows this frame shows are drawn by unchanged code, and the collect counts and giver name it shows were already the fixed ones. 0.1.1 (DLL 0310004e) adds only the bound-giver area rule and the version number; nothing in this frame comes from either.",
+      "run": "20261214-071513",
+      "still_true_in": [
+        "0.1.1"
+      ],
+      "still_true_note": "0.1.1 changes only two things: a giver bound with no town now takes the quest set of the area it stands in, and the README's partner lines. Neither is in this frame (checked by the integrating session on 2026-12-14)."
     },
     {
       "status": "taken, approved by the owner",
@@ -140,8 +148,12 @@
         "paths": "none",
         "attested_by": "the integrating session W6, looking at the frame, 2026-12-14; approved by the owner on the review page"
       },
-      "rebuilt_ok": "Taken on 46d57156. Later builds fixed collect counts (the client fills them from the pack), the journal's giver name, the ready state, the marks, the chest and added the board and open sets; this frame shows an offer (0 of 5 is right for an offer), a window or the map pin, none of which those changes alter.",
-      "run": "20261214-061519"
+      "rebuilt_ok": "Taken on 46d57156. Later builds fixed collect counts (the client fills them from the pack), the journal's giver name, the ready state, the marks, the chest and added the board and open sets; this frame shows an offer (0 of 5 is right for an offer), a window or the map pin, none of which those changes alter. 0.1.1 (DLL 0310004e) adds only the bound-giver area rule and the version number; nothing in this frame comes from either.",
+      "run": "20261214-061519",
+      "still_true_in": [
+        "0.1.1"
+      ],
+      "still_true_note": "0.1.1 changes only two things: a giver bound with no town now takes the quest set of the area it stands in, and the README's partner lines. Neither is in this frame (checked by the integrating session on 2026-12-14)."
     },
     {
       "status": "taken, approved by the owner",
@@ -167,8 +179,12 @@
         "paths": "none",
         "attested_by": "the integrating session W6, looking at the frame, 2026-12-14; approved by the owner on the review page"
       },
-      "rebuilt_ok": "Taken on 8c029e7e. Later builds added the notice board, the open quest sets (no quest-sets.json needed) and RegisterAreas; none of that is in this frame (the pinned panel and the dug-up chest are drawn by unchanged code).",
-      "run": "20261214-083043"
+      "rebuilt_ok": "Taken on 8c029e7e. Later builds added the notice board, the open quest sets (no quest-sets.json needed) and RegisterAreas; none of that is in this frame (the pinned panel and the dug-up chest are drawn by unchanged code). 0.1.1 (DLL 0310004e) adds only the bound-giver area rule and the version number; nothing in this frame comes from either.",
+      "run": "20261214-083043",
+      "still_true_in": [
+        "0.1.1"
+      ],
+      "still_true_note": "0.1.1 changes only two things: a giver bound with no town now takes the quest set of the area it stands in, and the README's partner lines. Neither is in this frame (checked by the integrating session on 2026-12-14)."
     },
     {
       "status": "taken, approved by the owner",
@@ -194,7 +210,12 @@
         "paths": "none",
         "attested_by": "the integrating session W6, looking at the frame, 2026-12-14; approved by the owner on the review page"
       },
-      "run": "20261214-094621"
+      "run": "20261214-094621",
+      "still_true_in": [
+        "0.1.1"
+      ],
+      "still_true_note": "0.1.1 changes only two things: a giver bound with no town now takes the quest set of the area it stands in, and the README's partner lines. Neither is in this frame (checked by the integrating session on 2026-12-14).",
+      "rebuilt_ok": "Taken on 14c2eabb, the 0.1.0 release build. 0.1.1 (DLL 0310004e) adds only the bound-giver area rule and the version number; nothing in this frame comes from either."
     },
     {
       "status": "taken, approved by the owner",
@@ -220,8 +241,12 @@
         "paths": "none",
         "attested_by": "the integrating session W6, looking at the frame, 2026-12-14; approved by the owner on the review page"
       },
-      "rebuilt_ok": "Taken on 46d57156. Later builds fixed collect counts (the client fills them from the pack), the journal's giver name, the ready state, the marks, the chest and added the board and open sets; this frame shows an offer (0 of 5 is right for an offer), a window or the map pin, none of which those changes alter.",
-      "run": "20261214-061519"
+      "rebuilt_ok": "Taken on 46d57156. Later builds fixed collect counts (the client fills them from the pack), the journal's giver name, the ready state, the marks, the chest and added the board and open sets; this frame shows an offer (0 of 5 is right for an offer), a window or the map pin, none of which those changes alter. 0.1.1 (DLL 0310004e) adds only the bound-giver area rule and the version number; nothing in this frame comes from either.",
+      "run": "20261214-061519",
+      "still_true_in": [
+        "0.1.1"
+      ],
+      "still_true_note": "0.1.1 changes only two things: a giver bound with no town now takes the quest set of the area it stands in, and the README's partner lines. Neither is in this frame (checked by the integrating session on 2026-12-14)."
     },
     {
       "status": "taken, approved by the owner",
@@ -247,8 +272,12 @@
         "paths": "none",
         "attested_by": "the integrating session W6, looking at the frame, 2026-12-14; approved by the owner on the review page"
       },
-      "rebuilt_ok": "Taken on 53edf9e2. Later builds refined the giver marks on the client, made the treasure chest the buried chest, added the notice board and the open quest sets; the dialog and journal windows this frame shows are drawn by unchanged code, and the collect counts and giver name it shows were already the fixed ones.",
-      "run": "20261214-071513"
+      "rebuilt_ok": "Taken on 53edf9e2. Later builds refined the giver marks on the client, made the treasure chest the buried chest, added the notice board and the open quest sets; the dialog and journal windows this frame shows are drawn by unchanged code, and the collect counts and giver name it shows were already the fixed ones. 0.1.1 (DLL 0310004e) adds only the bound-giver area rule and the version number; nothing in this frame comes from either.",
+      "run": "20261214-071513",
+      "still_true_in": [
+        "0.1.1"
+      ],
+      "still_true_note": "0.1.1 changes only two things: a giver bound with no town now takes the quest set of the area it stands in, and the README's partner lines. Neither is in this frame (checked by the integrating session on 2026-12-14)."
     },
     {
       "status": "taken, approved by the owner",
@@ -274,8 +303,12 @@
         "paths": "none",
         "attested_by": "the integrating session W6, looking at the frame, 2026-12-14; approved by the owner on the review page"
       },
-      "rebuilt_ok": "Taken on 53edf9e2. Later builds refined the giver marks on the client, made the treasure chest the buried chest, added the notice board and the open quest sets; the dialog and journal windows this frame shows are drawn by unchanged code, and the collect counts and giver name it shows were already the fixed ones.",
-      "run": "20261214-071513"
+      "rebuilt_ok": "Taken on 53edf9e2. Later builds refined the giver marks on the client, made the treasure chest the buried chest, added the notice board and the open quest sets; the dialog and journal windows this frame shows are drawn by unchanged code, and the collect counts and giver name it shows were already the fixed ones. 0.1.1 (DLL 0310004e) adds only the bound-giver area rule and the version number; nothing in this frame comes from either.",
+      "run": "20261214-071513",
+      "still_true_in": [
+        "0.1.1"
+      ],
+      "still_true_note": "0.1.1 changes only two things: a giver bound with no town now takes the quest set of the area it stands in, and the README's partner lines. Neither is in this frame (checked by the integrating session on 2026-12-14)."
     },
     {
       "status": "taken, approved by the owner",
@@ -301,8 +334,12 @@
         "paths": "none",
         "attested_by": "the integrating session W6, looking at the frame, 2026-12-14; approved by the owner on the review page"
       },
-      "rebuilt_ok": "Taken on 46d57156. Later builds fixed collect counts (the client fills them from the pack), the journal's giver name, the ready state, the marks, the chest and added the board and open sets; this frame shows an offer (0 of 5 is right for an offer), a window or the map pin, none of which those changes alter.",
-      "run": "20261214-061519"
+      "rebuilt_ok": "Taken on 46d57156. Later builds fixed collect counts (the client fills them from the pack), the journal's giver name, the ready state, the marks, the chest and added the board and open sets; this frame shows an offer (0 of 5 is right for an offer), a window or the map pin, none of which those changes alter. 0.1.1 (DLL 0310004e) adds only the bound-giver area rule and the version number; nothing in this frame comes from either.",
+      "run": "20261214-061519",
+      "still_true_in": [
+        "0.1.1"
+      ],
+      "still_true_note": "0.1.1 changes only two things: a giver bound with no town now takes the quest set of the area it stands in, and the README's partner lines. Neither is in this frame (checked by the integrating session on 2026-12-14)."
     }
   ]
 }

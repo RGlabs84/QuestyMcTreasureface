@@ -254,6 +254,10 @@ mut("open-set-ignores-the-job", "Quests/Engine/Model/ObjectiveDef.cs",
 mut("marked-object-not-open", "Quests/Engine/Rules/NpcDirectory.cs",
     'n.OpenSets = OpenSets();', 'n.OpenSets = null;',
     ["givers"], ["FAIL  N28  "])
+# A marked object bound with NO town takes the set its place falls in (found in a real game, 2026-12-14): this one puts the old reading back, the bound object keeps its empty town.
+mut("bound-giver-ignores-areas", "Quests/Engine/Rules/NpcDirectory.cs",
+    'if (string.IsNullOrEmpty(b.Town) || b.Town == "-")', 'if (false)',
+    ["givers"], ["FAIL  N36  ", "FAIL  N37  ", "FAIL  N40  "])
 mut("registered-area-beats-file", "Quests/Server/QuestSets.cs",
     'if (byFile.Contains(spelling))', 'if (false)',
     ["givers"], ["FAIL  N34  "])

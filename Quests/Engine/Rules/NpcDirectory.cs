@@ -25,10 +25,30 @@ namespace QuestMod.Quests.Engine
         /// Null: none (the engine's own tests).</summary>
         internal Func<HashSet<string>> OpenSets = () => null;
 
+        /// <summary>The quest set the set map gives a place on the ground (GiverDirectory.SetAt: a town-less person standing there), or null for none. Null always: none (the engine's own tests).</summary>
+        internal Func<float, float, string> SetAt = (x, z) => null;
+
         private NpcInfo Bound(BoundGiver b)
         {
             NpcInfo n = b.ToNpc();
             n.OpenSets = OpenSets();
+            // A marked object bound with NO town counts as standing in the area its place falls in, as a registered person placed by hand does: its set is the one the set map
+            // gives that place (a registered area or a quest-sets.json area, the smallest circle that holds it), "" when none does. Where it stands now is its ZDO's place when
+            // that is loaded and believable (BoundPosition), else where it was bound. A giver bound to an EXPLICIT town keeps that town: the admin's binding wins, wherever it stands.
+            if (string.IsNullOrEmpty(b.Town) || b.Town == "-")
+            {
+                float x = b.X, z = b.Z;
+                try
+                {
+                    Position? live = BoundPosition(b);
+                    if (live != null) { x = live.Value.X; z = live.Value.Z; }
+                    n.Town = SetAt(x, z) ?? "";
+                }
+                catch (Exception)
+                {
+                    n.Town = "";   // a lookup that fails must not stop a quest: the giver has no set, as before
+                }
+            }
             return n;
         }
 

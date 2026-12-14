@@ -117,6 +117,7 @@ namespace QuestMod.Quests.Server
             var givers = new GiverDirectory(hub != null ? hub.Givers : new GiverRegistry(), hub?.Areas);
             npcs.Compiled = () => givers.Resolved();
             npcs.OpenSets = () => givers.OpenSets;
+            npcs.SetAt = givers.SetAt;
             npcs.LivePosition = id => givers.Live(id);
             hub?.Givers.AskAgain();
 
